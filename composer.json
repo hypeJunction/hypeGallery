@@ -23,7 +23,7 @@
     },
     "require": {
         "php": ">=8.3",
-        "elgg/elgg": "~7.0.0",
+        "elgg/elgg": "^7.0",
         "composer/installers": "^2.0",
         "hypejunction/hypefilestore": "*",
         "ext-intl": "*"
