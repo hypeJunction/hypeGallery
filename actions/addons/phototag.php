@@ -69,7 +69,7 @@ if ($user && $user->guid != $logged_in->guid) {
 $tags = string_to_tag_array($title);
 if (count($tags)) {
 	foreach ($tags as $t) {
-		create_metadata($image->guid, 'tags', $t, '', $logged_in->guid, $image->access_id, true);
+		$image->setMetadata('tags', $t, '', true);
 	}
 }
 \elgg_create_river_item(array(

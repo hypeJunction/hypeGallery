@@ -112,7 +112,7 @@ function process_file_upload($name, $subtype = hjAlbumImage::SUBTYPE, $guid = nu
         }
         $filehandler->setFilename($prefix . $filestorename);
         $filehandler->title = $file['name'];
-        $mime_type = ElggFile::detectMimeType($file['tmp_name'], $file['type']);
+        $mime_type = (is_file($file['tmp_name']) ? mime_content_type($file['tmp_name']) : $file['type']);
         // hack for Microsoft zipped formats
         $info = pathinfo($file['name']);
         $office_formats = array('docx', 'xlsx', 'pptx');
