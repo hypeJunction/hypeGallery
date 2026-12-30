@@ -31,8 +31,8 @@ if (!$title && !$user) {
 	return elgg_error_response(elgg_echo('gallery:phototag:error'));
 }
 
-$tag = new \ElggObject();
-$tag->subtype = 'hjimagetag';
+$tag = new \ElggUndefinedObject();
+$tag->setSubtype('hjimagetag');
 $tag->owner_guid = $user ? $user->guid : $logged_in->guid;
 // tagged user is owner, so can delete the tag
 $tag->container_guid = $image->guid;
